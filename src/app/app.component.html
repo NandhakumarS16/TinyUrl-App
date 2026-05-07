@@ -1,0 +1,15 @@
+<!-- Main container for Tiny URL application UI including header, form, and URL list -->
+
+<div class="container">
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🔗</div>
+      <span>Tiny URL</span>
+    </div>
+    <p class="tagline">// shorten · manage · share</p>
+  </header>
+
+  <app-url-form (urlCreated)="onUrlCreated($event)"></app-url-form>
+
+  <app-url-list [refresh]="refreshTrigger"></app-url-list>
+</div>

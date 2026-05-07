@@ -1,0 +1,27 @@
+<div class="list-card">
+  <p class="section-label">Public URLs</p>
+
+  <div class="search-row">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+      placeholder="Search URLs…"
+      class="search-input"
+    />
+  </div>
+
+  <div *ngIf="loading" class="state-msg">Loading…</div>
+
+  <div *ngIf="!loading && urls.length === 0" class="state-msg empty">
+    No public URLs found.
+  </div>
+
+  <div class="url-list">
+    <app-url-item
+      *ngFor="let url of urls"
+      [item]="url"
+      (deleted)="onDeleted($event)"
+    ></app-url-item>
+  </div>
+</div>

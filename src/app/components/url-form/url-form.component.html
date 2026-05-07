@@ -1,0 +1,30 @@
+<div class="form-card">
+  <p class="section-label">Generate Short URL</p>
+
+  <div class="input-row">
+    <input
+      type="url"
+      [(ngModel)]="url"
+      placeholder="https://your-long-url.com/goes/here"
+      (keyup.enter)="submit()"
+      class="url-input"
+    />
+    <button class="btn btn-primary" (click)="submit()" [disabled]="loading">
+      <span *ngIf="loading" class="spinner"></span>
+      {{ loading ? 'Generating…' : 'Generate' }}
+    </button>
+  </div>
+
+  <label class="toggle-row">
+    <span class="toggle-wrap">
+      <input type="checkbox" [(ngModel)]="isPrivate" class="toggle-input" />
+      <span class="toggle-track">
+        <span class="toggle-thumb"></span>
+      </span>
+    </span>
+    <span class="toggle-label">Mark as Private</span>
+  </label>
+
+  <p *ngIf="error" class="msg error">{{ error }}</p>
+  <p *ngIf="success" class="msg success">✓ {{ success }} — copied to clipboard!</p>
+</div>

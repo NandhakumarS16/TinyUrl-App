@@ -1,0 +1,60 @@
+/* You can add global styles to this file, and also import other style files */
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── Design tokens ── */
+:root {
+  --bg:          #0b0b0f;
+  --surface:     #13131a;
+  --surface2:    #1c1c28;
+  --border:      #2a2a3d;
+  --accent:      #6e56cf;
+  --accent2:     #9b79ff;
+  --accent-glow: rgba(110, 86, 207, 0.35);
+  --text:        #e8e6f0;
+  --muted:       #7a7a9a;
+  --danger:      #e05252;
+  --success:     #4ecb94;
+  --font-head:   'Syne', sans-serif;
+  --font-mono:   'DM Mono', monospace;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-head);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Background mesh ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(110,86,207,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(155,121,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Shared label style ── */
+.section-label {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
