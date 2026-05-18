@@ -11,17 +11,25 @@
     />
   </div>
 
-  <div *ngIf="loading" class="state-msg">Loading…</div>
+  @if (loading) {
+    <div class="state-msg">
+      Loading…
+    </div>
+  }
 
-  <div *ngIf="!loading && urls.length === 0" class="state-msg empty">
-    No public URLs found.
-  </div>
+  @if (!loading && urls.length === 0) {
+    <div class="state-msg empty">
+      {{ searchTerm ? 'No matching URLs found.' : 'No public URLs found.' }}
+    </div>
+  }
 
   <div class="url-list">
-    <app-url-item
-      *ngFor="let url of urls"
-      [item]="url"
-      (deleted)="onDeleted($event)"
-    ></app-url-item>
+    @for (url of urls; track url.shortCode) {
+      <app-url-item
+        [item]="url"
+        (deleted)="onDeleted($event)"
+      >
+      </app-url-item>
+    }
   </div>
 </div>

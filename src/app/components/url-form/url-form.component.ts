@@ -1,6 +1,3 @@
-// Handles creation of Tiny URLs from user input, communicates with the API service,
-// manages UI state (loading, success, error), and emits the created URL to parent components.
-
 import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -35,15 +32,19 @@ export class UrlFormComponent {
     }
 
     this.loading = true;
+
     this.service.add({ url: this.url.trim(), isPrivate: this.isPrivate }).subscribe({
       next: (result) => {
         this.success = `Created: ${result.shortUrl}`;
         this.url = '';
         this.isPrivate = false;
         this.loading = false;
-        this.urlCreated.emit(result);
+
         // Auto-copy to clipboard
         navigator.clipboard.writeText(result.shortUrl).catch(() => {});
+
+        // ✅ Emit immediately after API success — triggers list reload in parent
+        this.urlCreated.emit(result);
       },
       error: (err) => {
         this.error = err?.error?.message ?? 'Failed to create short URL.';

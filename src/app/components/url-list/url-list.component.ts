@@ -1,6 +1,3 @@
-// Displays and manages the list of Tiny URLs, including search, refresh handling,
-// debounced API calls, and handling deletion updates from child components.
-
 import { Component, OnInit, Input, SimpleChanges, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,7 +15,7 @@ import { UrlItemComponent } from '../url-item/url-item.component';
   styleUrls: ['./url-list.component.css']
 })
 export class UrlListComponent implements OnInit, OnChanges {
-  @Input() refresh = 0; // increment to trigger reload from parent
+  @Input() refresh = 0;
 
   urls: TinyUrlModel[] = [];
   searchTerm = '';
@@ -29,14 +26,14 @@ export class UrlListComponent implements OnInit, OnChanges {
 
   ngOnInit(): void {
     this.loadUrls();
-    // Debounce search input
-    this.searchSubject.pipe(debounceTime(350), distinctUntilChanged()).subscribe(term => {
-      this.loadUrls(term);
-    });
+    this.searchSubject
+      .pipe(debounceTime(350), distinctUntilChanged())
+      .subscribe(term => this.loadUrls(term));
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['refresh'] && !changes['refresh'].firstChange) {
+    // ✅ This fires every time AppComponent increments refreshTrigger
+    if (changes['refresh']) {
       this.loadUrls(this.searchTerm);
     }
   }
@@ -48,8 +45,13 @@ export class UrlListComponent implements OnInit, OnChanges {
   loadUrls(search = this.searchTerm): void {
     this.loading = true;
     this.service.getPublic(search).subscribe({
-      next: (data) => { this.urls = data; this.loading = false; },
-      error: () => { this.loading = false; }
+      next: (data) => {
+        this.urls = data;
+        this.loading = false;
+      },
+      error: () => {
+        this.loading = false;
+      }
     });
   }
 

@@ -1,26 +1,62 @@
 <div class="url-item" [class.deleting]="deleting">
+
+  <!-- Optional delete error message -->
+  @if (deleteError) {
+    <p class="msg error">
+      {{ deleteError }}
+    </p>
+  }
+
   <!-- Left: URLs -->
   <div class="url-info">
-    <a [href]="redirectUrl" target="_blank" class="short-url">
+
+    <a
+      [href]="redirectUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="short-url"
+    >
       {{ item.shortUrl }}
     </a>
-    <div class="original-url" [title]="item.originalUrl">
+
+    <div
+      class="original-url"
+      [title]="item.originalUrl"
+    >
       {{ item.originalUrl }}
     </div>
+
   </div>
 
   <!-- Right: Clicks + Actions -->
   <div class="url-meta">
+
     <span class="click-badge">
-      {{ item.clicks }} {{ item.clicks === 1 ? 'click' : 'clicks' }}
+      {{ item.clicks }}
+      {{ item.clicks === 1 ? 'click' : 'clicks' }}
     </span>
 
-    <button class="btn-icon btn-copy" (click)="copy()" [title]="copied ? 'Copied!' : 'Copy short URL'">
+    <button
+      class="btn-icon btn-copy"
+      (click)="copy()"
+      [title]="copied ? 'Copied!' : 'Copy short URL'"
+      aria-label="Copy short URL"
+      type="button"
+    >
       {{ copied ? '✓' : '📋' }}
     </button>
 
-    <button class="btn-icon btn-del" (click)="delete()" [disabled]="deleting" title="Delete">
+    <button
+      class="btn-icon btn-del"
+      (click)="delete()"
+      [disabled]="deleting"
+      title="Delete"
+      aria-label="Delete short URL"
+      type="button"
+    >
       🗑
     </button>
+
   </div>
+
 </div>
